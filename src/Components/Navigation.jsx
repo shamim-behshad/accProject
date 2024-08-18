@@ -8,7 +8,7 @@ function Navigation() {
     };
 
     return (
-        <nav className="container mx-auto flex flex-col md:flex-row mt-10 justify-between items-center">
+        <nav className="container mx-auto flex flex-col md:flex-row mt-6 justify-between items-center">
             <div className="hidden md:block">
                 <button className="bg-primary text-white px-8 py-4 rounded-xl">مجموعه جیب بان</button>
             </div>
