@@ -1,4 +1,4 @@
-import Card from "./card";
+import Card from "./Card";
 
 const About = () => {
   return (
@@ -17,3 +17,6 @@ const About = () => {
     </>
   );
 };
+
+
+export default About;
