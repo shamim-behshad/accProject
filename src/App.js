@@ -9,8 +9,8 @@ import About from './Components/card/About';
 function App() {
   return (
     <>
-      {/* <Navigation /> */}
-      {/* <Hero /> */}
+      <Navigation />
+      <Hero />
       <About />
     </>
   );
