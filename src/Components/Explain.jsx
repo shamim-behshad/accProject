@@ -1,7 +1,7 @@
 const Explain = () => {
   return (
     <>
-      <div className="max-w-2xl mx-auto mt-28">
+      <div className="container max-w-2xl mx-auto mt-28">
         <p className="text-xl sm:text-lg md:text-xl lg:text-2xl font-bold text-center">
           نرم افزار حسابداری جیب بان
         </p>
