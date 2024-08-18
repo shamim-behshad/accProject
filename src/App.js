@@ -3,7 +3,7 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 import './App.css';
 import Navigation from './Components/Navigation';
 import Hero from './Components/Hero';
-import 
+import About from './Components/card/About';
 
 
 function App() {
@@ -11,7 +11,7 @@ function App() {
     <>
       {/* <Navigation /> */}
       {/* <Hero /> */}
-      <Card />
+      <About />
     </>
   );
 }
