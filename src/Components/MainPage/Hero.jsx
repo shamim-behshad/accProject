@@ -5,7 +5,7 @@ import 'swiper/css/navigation';
 import { Autoplay, Navigation } from 'swiper/modules';
 
 // images
-import newFeature from '../Photos/Hero/newFeature.png';
+import newFeature from '../../Photos/Hero/newFeature.png';
 
 const Hero = () => {
     return (

@@ -1,7 +1,7 @@
 import React from "react";
 
 // images
-import OnlineSeelPic from '../../Photos/Cards/onlineSell.png';
+import OnlineSeelPic from '../../../Photos/Cards/onlineSell.png';
 
 const Card = () => {
     return (
