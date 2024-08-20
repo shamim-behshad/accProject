@@ -3,8 +3,8 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import './App.css';
 
-import MainPage from './Components/MainPage/MainPgae'; // Ensure the path is correct
-import Login from './Components/LoginSystem/Login'; // Ensure the path is correct
+import MainPage from './Components/MainPage/MainPgae';
+import Login from './Components/LoginSystem/Login'; 
 import SignUp from './Components/LoginSystem/SIgnup';
 
 function App() {
