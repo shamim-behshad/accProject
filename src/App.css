@@ -1,3 +1,12 @@
+@font-face {
+  font-family: Peyda;
+  src: url(fonts/woff2/PeydaWeb-Regular.woff2);
+}
+
+body{
+  font-family: Peyda;
+}
+
 .App {
   text-align: center;
 }
