@@ -8,7 +8,7 @@ import Explain from './Components/MainPage/Explain';
 import DetailsCard from './Components/MainPage/DetailSection/Details';
 import UserReviews from './Components/MainPage/Reviews/UserReviews';
 import Footer from './Components/MainPage/Footer';
-import Login from './Components/Login';
+import PassRecovery from './Components/LoginSystem/PasswordRecovery';
 
 
 function App() {
@@ -21,7 +21,7 @@ function App() {
       <DetailsCard />
       <UserReviews />
       <Footer /> */}
-      <Login />
+      <PassRecovery />
     </>
   );
 }
