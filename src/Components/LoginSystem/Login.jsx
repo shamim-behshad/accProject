@@ -1,4 +1,18 @@
+import { useNavigate } from "react-router-dom";
+
+
 const Login = () => {
+
+  const navigate = useNavigate();
+
+  const goToSignUp = () => {
+    navigate('/signup');
+  };
+
+  const goToPassRes = () => {
+    navigate('/passReset');
+  };
+
   return (
     <div class="flex flex-col items-center justify-center h-screen dark">
       <div class="w-full max-w-md bg-gray-800 rounded-lg shadow-md p-6">
@@ -17,12 +31,12 @@ const Login = () => {
 
           <p class="text-white mt-4 flex justify-between">
             <span>
-              <a class="text-sm text-blue-500 hover:underline" href="#">
+              <a class="text-sm text-blue-500 hover:underline" href="#" onClick={goToPassRes}>
                 بازیابی رمز
               </a>
             </span>
             <span>حساب کاربری ندارید؟
-              <a class="text-sm text-blue-500 hover:underline mr-2" href="#">
+              <a class="text-sm text-blue-500 hover:underline mr-2" href="#" onClick={goToSignUp} >
                 ثبت نام
               </a>
             </span>

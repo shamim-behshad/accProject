@@ -6,6 +6,7 @@ import './App.css';
 import MainPage from './Components/MainPage/MainPgae';
 import Login from './Components/LoginSystem/Login'; 
 import SignUp from './Components/LoginSystem/SIgnup';
+import PassRecovery from './Components/LoginSystem/PasswordRecovery'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/" element={<MainPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
+        <Route path="/passReset" element={<PassRecovery/>} />
       </Routes>
     </Router>
   );
