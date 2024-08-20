@@ -5,6 +5,7 @@ import Navigation from './Components/Navigation';
 import Hero from './Components/Hero';
 import About from './Components/card/About';
 import Explain from './Components/Explain';
+import DetailsCard from './Components/DetailSection/Details';
 
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
       <Hero />
       <About />
       <Explain />
+      <DetailsCard />
     </>
   );
 }
