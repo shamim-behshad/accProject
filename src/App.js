@@ -8,7 +8,7 @@ import Explain from './Components/Explain';
 import DetailsCard from './Components/DetailSection/Details';
 import UserReviews from './Components/Reviews/UserReviews';
 import Footer from './Components/Footer';
-import SignUp from './Components/SIgnup';
+import Login from './Components/Login';
 
 
 function App() {
@@ -21,7 +21,7 @@ function App() {
       <DetailsCard />
       <UserReviews />
       <Footer /> */}
-      <SignUp />
+      <Login />
     </>
   );
 }
