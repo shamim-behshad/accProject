@@ -45,17 +45,22 @@ const UserCard = ({ count = 0, icon = "far fa-user", text = "تعداد کارب
     }, [inView, count]);
 
     return (
-        <div ref={cardRef} className="group flex flex-col items-center p-6">
-            <div className="flex justify-center items-center bg-blue-500 text-white rounded-[40%] rounded-tl-2xl w-24 h-24 md:w-32 md:h-32 lg:w-34 lg:h-34">
-                <i className={`${icon} text-6xl group-hover:animate-shake`}></i>
-            </div>
-
-            <div className="text-4xl font-bold mt-6">
-                {displayCount}
-            </div>
-            <p className="text-gray-600 mt-6 text-2xl">{text}</p>
-            <div className="w-10 h-1 bg-blue-500 mt-4"></div>
+        <div ref={cardRef} className="group flex flex-col items-center p-4 md:p-6 lg:p-8">
+        <div className="flex justify-center items-center bg-blue-500 text-white rounded-[40%] rounded-tl-2xl w-20 h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 xl:w-36 xl:h-36">
+            <i className={`${icon} text-3xl md:text-4xl lg:text-5xl xl:text-6xl group-hover:animate-shake`}></i>
         </div>
+    
+        <div className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold mt-4 md:mt-6 lg:mt-8">
+            {displayCount}
+        </div>
+        <p className="text-sm md:text-base lg:text-lg xl:text-xl text-gray-600 mt-2 md:mt-4 lg:mt-6">
+            {text}
+        </p>
+        <div className="w-8 h-1 bg-blue-500 mt-2 md:mt-4 lg:mt-6 lg:w-10"></div>
+    </div>
+    
+
+    
     );
 };
 
