@@ -10,10 +10,10 @@ const UserCard = ({ count = 0, icon = "far fa-user", text = "تعداد کارب
             ([entry]) => {
                 if (entry.isIntersecting) {
                     setInView(true);
-                    observer.unobserve(entry.target); // Stop observing after it is in view
+                    observer.unobserve(entry.target);
                 }
             },
-            { threshold: 0.1 } // Trigger when at least 10% of the element is in view
+            { threshold: 0.1 }
         );
 
         if (cardRef.current) {

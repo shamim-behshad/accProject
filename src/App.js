@@ -12,11 +12,11 @@ import UserReviews from './Components/Reviews/UserReviews';
 function App() {
   return (
     <>
-      {/* <Navigation />
+      <Navigation />
       <Hero />
       <About />
       <Explain />
-      <DetailsCard /> */}
+      <DetailsCard />
       <UserReviews />
     </>
   );

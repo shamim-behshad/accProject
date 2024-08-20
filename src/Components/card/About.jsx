@@ -3,7 +3,7 @@ import Card from "./Card";
 
 const About = () => {
   return (
-    <div className="mt-28 mb-8 container mx-auto px-4 sm:px-6 lg:px-8"> {/* Adjust container padding */}
+    <div className="mt-28 mb-8 container mx-auto px-4 sm:px-6 lg:px-8">
       <p className="text-xl sm:text-xl md:text-2xl lg:text-3xl font-bold text-center">
         انتخابی هوشمندانه: نرم افزار حسابداری جیب بان
       </p>
