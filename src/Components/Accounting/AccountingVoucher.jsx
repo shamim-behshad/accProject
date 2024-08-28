@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 
 const AccountingVoucher = () => {
-    // State to manage rows
     const [rows, setRows] = useState([]);
-    // State to manage the currently selected row ID
     const [selectedRowId, setSelectedRowId] = useState(null);
 
     // Function to add a new row
@@ -13,9 +11,19 @@ const AccountingVoucher = () => {
 
     // Function to handle changes in the input fields
     const handleChange = (index, field, value) => {
-        const updatedRows = rows.map((row, i) =>
-            i === index ? { ...row, [field]: value } : row
-        );
+        const updatedRows = rows.map((row, i) => {
+            if (i === index) {
+                // Ensure only one of debit or credit is filled
+                if (field === 'debit') {
+                    return { ...row, debit: value, credit: value ? '' : row.credit };
+                } else if (field === 'credit') {
+                    return { ...row, credit: value, debit: value ? '' : row.debit };
+                } else {
+                    return { ...row, [field]: value };
+                }
+            }
+            return row;
+        });
         setRows(updatedRows);
     };
 
@@ -29,7 +37,7 @@ const AccountingVoucher = () => {
         if (selectedRowId !== null) {
             const updatedRows = rows.filter(row => row.id !== selectedRowId);
             setRows(updatedRows);
-            setSelectedRowId(null); // Clear the selection after deletion
+            setSelectedRowId(null);
         }
     };
 
@@ -73,9 +81,8 @@ const AccountingVoucher = () => {
                 </div>
             </div>
             <div className="container mx-auto flex flex-col p-4 border border-gray-300 rounded-lg bg-white shadow-md">
-
                 {/* New Section */}
-                <div className="flex flex-col ">
+                <div className="flex flex-col">
                     {/* Add/Remove Buttons */}
                     <div className="flex flex-row items-start justify-end gap-1">
                         <button
@@ -122,6 +129,7 @@ const AccountingVoucher = () => {
                                                 onChange={(e) => handleChange(index, 'debit', e.target.value)}
                                                 className="border border-gray-300 rounded p-1 w-full text-right"
                                                 tabIndex={index * 4 + 4}
+                                                disabled={!!row.credit} // Disable if credit is filled
                                             />
                                         </td>
                                         <td className="px-4 py-2">
@@ -131,6 +139,7 @@ const AccountingVoucher = () => {
                                                 onChange={(e) => handleChange(index, 'credit', e.target.value)}
                                                 className="border border-gray-300 rounded p-1 w-full text-right"
                                                 tabIndex={index * 4 + 3}
+                                                disabled={!!row.debit} // Disable if debit is filled
                                             />
                                         </td>
                                         <td className="px-4 py-2">
@@ -139,7 +148,7 @@ const AccountingVoucher = () => {
                                                 value={row.account}
                                                 onChange={(e) => handleChange(index, 'account', e.target.value)}
                                                 className="border border-gray-300 rounded p-1 w-full text-right"
-                                                tabIndex={index * 4 +2}
+                                                tabIndex={index * 4 + 2}
                                             />
                                         </td>
                                         <td className="px-4 py-2">
