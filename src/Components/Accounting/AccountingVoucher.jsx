@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 const AccountingVoucher = () => {
     // State to manage rows
     const [rows, setRows] = useState([]);
+    // State to manage the currently selected row ID
+    const [selectedRowId, setSelectedRowId] = useState(null);
 
     // Function to add a new row
     const addRow = () => {
@@ -17,18 +19,32 @@ const AccountingVoucher = () => {
         setRows(updatedRows);
     };
 
+    // Function to handle row selection
+    const toggleRowSelection = (id) => {
+        setSelectedRowId((prevSelectedRowId) => (prevSelectedRowId === id ? null : id));
+    };
+
+    // Function to handle deletion of the selected row
+    const handleDeleteSelectedRow = () => {
+        if (selectedRowId !== null) {
+            const updatedRows = rows.filter(row => row.id !== selectedRowId);
+            setRows(updatedRows);
+            setSelectedRowId(null); // Clear the selection after deletion
+        }
+    };
+
     return (
         <>
-
             <div className="container mx-auto flex p-4 border border-gray-300 rounded-lg bg-white shadow-md justify-between">
                 {/* Left Side: Buttons */}
                 <div className="flex flex-col items-start space-y-2">
                     <button
                         className="flex items-center p-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
-                        aria-label="Delete"
+                        aria-label="Delete Selected Row"
+                        onClick={handleDeleteSelectedRow}
                     >
                         <i className="fas fa-trash-alt h-5 w-5"></i>
-                        <span className="sr-only">Delete</span>
+                        <span className="sr-only">Delete Selected Row</span>
                     </button>
                     <button
                         className="flex items-center p-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
@@ -57,18 +73,17 @@ const AccountingVoucher = () => {
             </div>
             <div className="container mx-auto flex flex-col p-4 border border-gray-300 rounded-lg bg-white shadow-md">
 
-
                 {/* New Section */}
                 <div className="flex flex-col ">
                     {/* Add/Remove Buttons */}
                     <div className="flex flex-row items-start justify-end gap-1">
-
                         <button
                             className="p-2 bg-red-600 text-white rounded-full hover:bg-red-700 transition-colors"
-                            aria-label="Remove Row"
+                            aria-label="Remove Selected Row"
+                            onClick={handleDeleteSelectedRow}
                         >
                             <i className="fas fa-minus h-5 w-5"></i>
-                            <span className="sr-only">Remove Row</span>
+                            <span className="sr-only">Remove Selected Row</span>
                         </button>
                         <button
                             className="p-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-colors mb-2"
@@ -90,12 +105,15 @@ const AccountingVoucher = () => {
                                     <th className="px-4 py-2 text-center">شرح</th>
                                     <th className="px-4 py-2 text-center">حساب</th>
                                     <th className="px-4 py-2 text-center">ردیف</th>
-
                                 </tr>
                             </thead>
                             <tbody>
                                 {rows.map((row, index) => (
-                                    <tr key={index} className="border-b">
+                                    <tr
+                                        key={index}
+                                        className={`border-b cursor-pointer ${selectedRowId === row.id ? 'bg-blue-100' : ''}`}
+                                        onClick={() => toggleRowSelection(row.id)}
+                                    >
                                         <td className="px-4 py-2">
                                             <input
                                                 type="number"
@@ -119,7 +137,6 @@ const AccountingVoucher = () => {
                                                 onChange={(e) => handleChange(index, 'account', e.target.value)}
                                                 className="border border-gray-300 rounded p-1 w-full text-right"
                                             />
-
                                         </td>
                                         <td className="px-4 py-2">
                                             <input
@@ -129,7 +146,6 @@ const AccountingVoucher = () => {
                                                 className="border border-gray-300 rounded p-1 w-full text-right"
                                             />
                                         </td>
-
                                         <td className="px-4 py-2 text-center">{row.id}</td>
                                     </tr>
                                 ))}
@@ -143,5 +159,3 @@ const AccountingVoucher = () => {
 };
 
 export default AccountingVoucher;
-
-
