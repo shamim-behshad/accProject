@@ -66,6 +66,7 @@ const AccountingVoucher = () => {
                             type="date"
                             className="border border-gray-300 rounded p-1"
                             aria-label="Date"
+                            tabIndex="1"
                         />
                         <p className="ml-2 font-medium">:تاریخ</p>
                     </div>
@@ -120,6 +121,7 @@ const AccountingVoucher = () => {
                                                 value={row.debit}
                                                 onChange={(e) => handleChange(index, 'debit', e.target.value)}
                                                 className="border border-gray-300 rounded p-1 w-full text-right"
+                                                tabIndex={index * 4 + 4}
                                             />
                                         </td>
                                         <td className="px-4 py-2">
@@ -128,6 +130,7 @@ const AccountingVoucher = () => {
                                                 value={row.credit}
                                                 onChange={(e) => handleChange(index, 'credit', e.target.value)}
                                                 className="border border-gray-300 rounded p-1 w-full text-right"
+                                                tabIndex={index * 4 + 3}
                                             />
                                         </td>
                                         <td className="px-4 py-2">
@@ -136,6 +139,7 @@ const AccountingVoucher = () => {
                                                 value={row.account}
                                                 onChange={(e) => handleChange(index, 'account', e.target.value)}
                                                 className="border border-gray-300 rounded p-1 w-full text-right"
+                                                tabIndex={index * 4 +2}
                                             />
                                         </td>
                                         <td className="px-4 py-2">
@@ -144,6 +148,7 @@ const AccountingVoucher = () => {
                                                 value={row.description}
                                                 onChange={(e) => handleChange(index, 'description', e.target.value)}
                                                 className="border border-gray-300 rounded p-1 w-full text-right"
+                                                tabIndex={index * 4 + 1}
                                             />
                                         </td>
                                         <td className="px-4 py-2 text-center">{row.id}</td>
