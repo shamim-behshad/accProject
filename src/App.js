@@ -8,6 +8,7 @@ import Login from './Components/LoginSystem/Login';
 import SignUp from './Components/LoginSystem/SIgnup';
 import PassRecovery from './Components/LoginSystem/PasswordRecovery'
 import AccountingPage from './Components/Accounting/AccountingPage';
+import AccountingVoucher from './Components/Accounting/AccountingVoucher';
 
 function App() {
   return (
@@ -19,7 +20,7 @@ function App() {
     //     <Route path="/passReset" element={<PassRecovery/>} />
     //   </Routes>
     // </Router>
-    <AccountingPage />
+    <AccountingVoucher />
   );
 }
 
