@@ -1,5 +1,21 @@
 import React, { useState } from 'react';
 
+// Helper function to format numbers with periods
+const formatNumber = (number) => {
+    if (!number) return '';
+    // Remove any existing non-numeric characters except periods
+    const cleaned = number.replace(/\D+/g, '');
+    // Format the number with periods every three digits
+    return cleaned.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+};
+
+// Helper function to parse formatted numbers back to raw numbers
+const parseNumber = (formattedNumber) => {
+    if (!formattedNumber) return '';
+    // Remove periods and convert to number
+    return formattedNumber.replace(/\./g, '');
+};
+
 const AccountingVoucher = () => {
     const [rows, setRows] = useState([]);
     const [selectedRowId, setSelectedRowId] = useState(null);
@@ -11,13 +27,14 @@ const AccountingVoucher = () => {
 
     // Function to handle changes in the input fields
     const handleChange = (index, field, value) => {
+        const parsedValue = parseNumber(value); // Parse the formatted value to raw number
         const updatedRows = rows.map((row, i) => {
             if (i === index) {
                 // Ensure only one of debit or credit is filled
                 if (field === 'debit') {
-                    return { ...row, debit: value, credit: value ? '' : row.credit };
+                    return { ...row, debit: parsedValue, credit: parsedValue ? '' : row.credit };
                 } else if (field === 'credit') {
-                    return { ...row, credit: value, debit: value ? '' : row.debit };
+                    return { ...row, credit: parsedValue, debit: parsedValue ? '' : row.debit };
                 } else {
                     return { ...row, [field]: value };
                 }
@@ -124,20 +141,20 @@ const AccountingVoucher = () => {
                                     >
                                         <td className="px-4 py-2">
                                             <input
-                                                type="number"
-                                                value={row.debit}
+                                                type="text"
+                                                value={formatNumber(row.debit)}
                                                 onChange={(e) => handleChange(index, 'debit', e.target.value)}
-                                                className="border border-gray-300 rounded p-1 w-full text-right"
+                                                className="border border-gray-300 rounded p-1 w-full text-center"
                                                 tabIndex={index * 4 + 4}
                                                 disabled={!!row.credit} // Disable if credit is filled
                                             />
                                         </td>
                                         <td className="px-4 py-2">
                                             <input
-                                                type="number"
-                                                value={row.credit}
+                                                type="text"
+                                                value={formatNumber(row.credit)}
                                                 onChange={(e) => handleChange(index, 'credit', e.target.value)}
-                                                className="border border-gray-300 rounded p-1 w-full text-right"
+                                                className="border border-gray-300 rounded p-1 w-full text-center"
                                                 tabIndex={index * 4 + 3}
                                                 disabled={!!row.debit} // Disable if debit is filled
                                             />
